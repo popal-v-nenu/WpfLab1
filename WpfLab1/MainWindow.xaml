@@ -99,27 +99,27 @@
 
                                 <StackPanel Grid.Column="0" Margin="5">
                                     <Label Content="Основной" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="#FF0078D4"
+                                    <Rectangle Height="50" Stroke="Black" Fill="#0078D4"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="5">
                                     <Label Content="Акцентный" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="#FFFF8C00"
+                                    <Rectangle Height="50" Stroke="Black" Fill="#FF8C00"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Margin="5">
                                     <Label Content="Успех" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="#FF107C10"
+                                    <Rectangle Height="50" Stroke="Black" Fill="#107C10"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="3" Margin="5">
                                     <Label Content="Ошибка" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="#FFD13438"
+                                    <Rectangle Height="50" Stroke="Black" Fill="#D13438"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="4" Margin="5">
                                     <Label Content="Информация" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="#FF0078D4"
+                                    <Rectangle Height="50" Stroke="Black" Fill="#00B7C3"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                             </Grid>
@@ -136,51 +136,368 @@
                                 <ListBox Grid.Column="0" Margin="2" HorizontalContentAlignment="Stretch" >
 
                                     <StackPanel Orientation="Horizontal">
-                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="Red"/>
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#E6F2FB"/>
                                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                            <TextBlock Text="255, 0, 0"/>
-                                            <TextBlock Text="Красный"/>
+                                            <TextBlock Text="230, 242, 251"/>
+                                            <TextBlock Text="синий 10%"/>
                                         </StackPanel>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="Red"/>
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#CCE4F7"/>
                                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                            <TextBlock Text="255, 0, 0"/>
-                                            <TextBlock Text="Красный"/>
+                                            <TextBlock Text="204, 228, 247"/>
+                                            <TextBlock Text="синий 20%"/>
                                         </StackPanel>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="Red"/>
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#99C9EF"/>
                                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                            <TextBlock Text="255, 0, 0"/>
-                                            <TextBlock Text="Красный"/>
+                                            <TextBlock Text="153, 201, 239"/>
+                                            <TextBlock Text="синий 30%"/>
                                         </StackPanel>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="Red"/>
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#66AEE7"/>
                                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                                            <TextBlock Text="255, 0, 0"/>
-                                            <TextBlock Text="Красный"/>
+                                            <TextBlock Text="102, 174, 231"/>
+                                            <TextBlock Text="синий 40%"/>
                                         </StackPanel>
                                     </StackPanel>
-
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#3393DF"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="51, 147, 223"/>
+                                            <TextBlock Text="синий 50%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#0078D4"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 120, 212"/>
+                                            <TextBlock Text="синий 60%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#0060AA"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 96, 170"/>
+                                            <TextBlock Text="синий 70%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#00487F"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 72, 127"/>
+                                            <TextBlock Text="синий 80%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#003055"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 48, 85"/>
+                                            <TextBlock Text="синий 90%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#00182A"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 24, 42"/>
+                                            <TextBlock Text="синий 100%"/>
+                                        </StackPanel>
+                                    </StackPanel>
 
                                 </ListBox>
 
                                 <ListBox Grid.Column="1" Margin="2" HorizontalContentAlignment="Stretch">
-                                    
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FFF3E6"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 243, 230"/>
+                                            <TextBlock Text="оранжевый 10%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FFE8CC"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 232, 204"/>
+                                            <TextBlock Text="оранжевый 20%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FFD199"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 209, 153"/>
+                                            <TextBlock Text="оранжевый 30%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FFBA66"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 186, 102"/>
+                                            <TextBlock Text="оранжевый 40%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FFA333"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 163, 51"/>
+                                            <TextBlock Text="оранжевый 50%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FF8C00"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="255, 140, 0"/>
+                                            <TextBlock Text="оранжевый 60%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#CC7000"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="204, 112, 0"/>
+                                            <TextBlock Text="оранжевый 70%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#995400"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="153, 84, 0"/>
+                                            <TextBlock Text="оранжевый 80%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#663800"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="102, 56, 0"/>
+                                            <TextBlock Text="оранжевый 90%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#331C00"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="51, 28, 0"/>
+                                            <TextBlock Text="оранжевый 100%"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </ListBox>
 
                                 <ListBox Grid.Column="2" Margin="2" HorizontalContentAlignment="Stretch">
-                                    
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#E7F2E7"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="231, 242, 231"/>
+                                            <TextBlock Text="зеленый 10%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#CFE5CF"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="207, 229, 207"/>
+                                            <TextBlock Text="зеленый 20%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#9FCB9F"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="159, 203, 159"/>
+                                            <TextBlock Text="зеленый 30%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#6FB16F"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="111, 177, 111"/>
+                                            <TextBlock Text="зеленый 40%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#3F973F"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="63, 151, 63"/>
+                                            <TextBlock Text="зеленый 50%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#107C10"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="16, 124, 16"/>
+                                            <TextBlock Text="зеленый 60%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#0D630D"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="13, 99, 13"/>
+                                            <TextBlock Text="зеленый 70%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#094A09"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="9, 74, 9"/>
+                                            <TextBlock Text="зеленый 80%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#063106"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="6, 49, 6"/>
+                                            <TextBlock Text="зеленый 90%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#031803"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="3, 24, 3"/>
+                                            <TextBlock Text="зеленый 100%"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </ListBox>
 
                                 <ListBox Grid.Column="3" Margin="2" HorizontalContentAlignment="Stretch">
-                                    
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#FAE9EA"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="250, 233, 234"/>
+                                            <TextBlock Text="красный 10%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#F5D3D5"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="245, 211, 213"/>
+                                            <TextBlock Text="красный 20%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#EBA7AB"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="235, 167, 171"/>
+                                            <TextBlock Text="красный 30%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#E17B80"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="225, 123, 128"/>
+                                            <TextBlock Text="красный 40%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#D74F55"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="215, 79, 85"/>
+                                            <TextBlock Text="красный 50%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#D13438"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="209, 52, 56"/>
+                                            <TextBlock Text="красный 60%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#A72A2D"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="167, 42, 45"/>
+                                            <TextBlock Text="красный 70%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#7D1F22"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="125, 31, 34"/>
+                                            <TextBlock Text="красный 80%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#541517"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="84, 21, 23"/>
+                                            <TextBlock Text="красный 90%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#2A0A0B"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="42, 10, 11"/>
+                                            <TextBlock Text="красный 100%"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </ListBox>
 
                                 <ListBox Grid.Column="4" Margin="2" HorizontalContentAlignment="Stretch">
-                                    
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#E6F8F9"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="230, 248, 249"/>
+                                            <TextBlock Text="голубой 10%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#CCF1F3"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="204, 241, 243"/>
+                                            <TextBlock Text="голубой 20%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#99E3E7"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="153, 227, 231"/>
+                                            <TextBlock Text="голубой 30%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#66D5DB"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="102, 213, 219"/>
+                                            <TextBlock Text="голубой 40%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#33C7CF"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="51, 199, 207"/>
+                                            <TextBlock Text="голубой 50%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#00B7C3"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 183, 195"/>
+                                            <TextBlock Text="голубой 60%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#00929C"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 146, 156"/>
+                                            <TextBlock Text="голубой 70%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#006E75"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 110, 117"/>
+                                            <TextBlock Text="голубой 80%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#00494E"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 73, 78"/>
+                                            <TextBlock Text="голубой 90%"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Grid.Column="0" Width="40" Height="40" Fill="#002527"/>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                            <TextBlock Text="0, 37, 39"/>
+                                            <TextBlock Text="голубой 100%"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </ListBox>
                             </Grid>
 
@@ -189,8 +506,300 @@
                 </Grid>
             </TabItem>
 
-            <TabItem x:Name="controls" Header="Элементы управления"/>
-            <TabItem x:Name="containers" Header="Контейнеры компоновки"/>
+            <TabItem x:Name="controls" Header="Элементы управления">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Background="#FFE5E5E5" Margin="10">
+
+                        <!--кнопки-->
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Обычные кнопки:" FontWeight="Bold" Margin="0,5,0,5"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Основной" Background="#0078D4" Foreground="White" Width="100" Height="30" Margin="5"/>
+                                    <Button Content="Акцентный" Background="#FF8C00" Foreground="White" Width="100" Height="30" Margin="5"/>
+                                    <Button Content="Успех" Background="#107C10" Foreground="White" Width="100" Height="30" Margin="5"/>
+                                    <Button Content="Ошибка" Background="#D13438" Foreground="White" Width="100" Height="30" Margin="5"/>
+                                    <Button Content="Информация" Background="#00B7C3" Foreground="White" Width="100" Height="30" Margin="5"/>
+                                </StackPanel>
+
+                                <!--пиктограммы-->
+                                <TextBlock Text="пиктограммы:" FontWeight="Bold" Margin="0,15,0,5"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Width="40" Height="40" Margin="5" Background="#0078D4" Foreground="White" FontSize="18" Content="✓"/>
+                                    <Button Width="40" Height="40" Margin="5" Background="#FF8C00" Foreground="White" FontSize="18" Content="★"/>
+                                    <Button Width="40" Height="40" Margin="5" Background="#107C10" Foreground="White" FontSize="18" Content="＋"/>
+                                    <Button Width="40" Height="40" Margin="5" Background="#D13438" Foreground="White" FontSize="18" Content="✕"/>
+                                    <Button Width="40" Height="40" Margin="5" Background="#00B7C3" Foreground="White" FontSize="18" Content="i"/>
+                                </StackPanel>
+
+                                <!--переключатели-->
+                                <TextBlock Text="Переключатели:" FontWeight="Bold" Margin="0,15,0,5"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton Content="Основной" Width="100" Height="30" Margin="5"
+                                      Background="#0078D4" Foreground="White"/>
+                                    <ToggleButton Content="Акцентный" Width="100" Height="30" Margin="5"
+                                      Background="#FF8C00" Foreground="White"/>
+                                    <ToggleButton Content="Успех" Width="100" Height="30" Margin="5"
+                                      Background="#107C10" Foreground="White"/>
+                                    <ToggleButton Content="Ошибка" Width="100" Height="30" Margin="5"
+                                      Background="#D13438" Foreground="White"/>
+                                    <ToggleButton Content="Информация" Width="100" Height="30" Margin="5"
+                                      Background="#00B7C3" Foreground="White"/>
+                                </StackPanel>
+
+                            </StackPanel>
+
+                        <!--поля ввода-->
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition Height="auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="ListBox:" FontWeight="Bold" Margin="0,5"/>
+                                <ListBox Grid.Row="1" Grid.Column="0" Height="80" Margin="0,0,10,10">
+                                    <ListBoxItem Content="листбокс1"/>
+                                    <ListBoxItem Content="листбокс2"/>
+                                    <ListBoxItem Content="листбокс3"/>
+                                    <ListBoxItem Content="листбокс4"/>
+                                    <ListBoxItem Content="листбокс5"/>
+                                </ListBox>
+
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="ComboBox:" FontWeight="Bold" Margin="0,5"/>
+                                <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" SelectedIndex="0">
+                                    <ComboBoxItem Content="чтото1"/>
+                                    <ComboBoxItem Content="чтото2"/>
+                                    <ComboBoxItem Content="чтото3"/>
+                                    <ComboBoxItem Content="чтото4"/>
+                                    <ComboBoxItem Content="забыл"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="TextBox:" FontWeight="Bold" Margin="0,5"/>
+                                <TextBox Grid.Row="3" Grid.Column="0" Margin="0,0,10,10" Text="Введите текст"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="PasswordBox:" FontWeight="Bold" Margin="0,5"/>
+                                <PasswordBox Grid.Row="3" Grid.Column="1" Margin="10" Password="12345"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Text="RichTextBox:" FontWeight="Bold" Margin="0,5"/>
+                                <RichTextBox Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Height="80" Margin="0,0,0,10">
+                                    
+                                </RichTextBox>
+                            </Grid>
+
+                        <!--тексты-->
+                            <StackPanel Margin="10">
+                                <TextBlock Text="текст который может переносится" TextWrapping="Wrap"/>
+                                <Label Content="просто Label он не умеет так"/>
+                            </StackPanel>
+
+                        <!--treeview-->
+                            <TreeView Margin="10" Height="150">
+                                <TreeViewItem Header="Основной" IsExpanded="True">
+                                    <TreeViewItem Header="синий 10%"/>
+                                    <TreeViewItem Header="синий 50%"/>
+                                    <TreeViewItem Header="синий 100%"/>
+                                </TreeViewItem>
+                                <TreeViewItem Header="Акцентный">
+                                    <TreeViewItem Header="оранжевый 50%"/>
+                                    <TreeViewItem Header="оранжевый 100%"/>
+                                </TreeViewItem>
+                            </TreeView>
+
+                        <!--datagrid-->
+                            <DataGrid Margin="10" Height="150" AutoGenerateColumns="False" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Роль" Width="*"/>
+                                    <DataGridTextColumn Header="Hex"  Width="*"/>
+                                    <DataGridTextColumn Header="RGB"  Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                        <!--progressbar-->
+                            <StackPanel Margin="10">
+                                <TextBlock Text="Основной:" Margin="0,5"/>
+                                <ProgressBar Value="60" Height="20" Foreground="#0078D4" Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Акцентный:" Margin="0,5"/>
+                                <ProgressBar Value="50" Height="20" Foreground="#FF8C00" Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Успех:" Margin="0,5"/>
+                                <ProgressBar Value="100" Height="20" Foreground="#107C10" Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Ошибка:" Margin="0,5"/>
+                                <ProgressBar Value="30" Height="20" Foreground="#D13438" Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Информация:" Margin="0,5"/>
+                                <ProgressBar Value="75" Height="20" Foreground="#00B7C3" Margin="0,0,0,10"/>
+                            </StackPanel>
+
+                        <!--подсказки-->
+                            <StackPanel Margin="10" Orientation="Horizontal">
+                                <Button Content="Наведи на меня" Width="150" Height="30" Margin="5" ToolTip="ну и зачем?"/>
+                                <Button Content="другая подсказка" Width="150" Height="30" Margin="5">
+                                    <Button.ToolTip>
+                                        <StackPanel>
+                                            <TextBlock Text="тут несколько элементов" FontWeight="Bold"/>
+                                            <TextBlock Text="просто квадрат"/>
+                                            <Rectangle Height="20" Width="20" Fill="#0078D4" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Button.ToolTip>
+                                </Button>
+                            </StackPanel>
+
+                        <!--меню-->
+                            <StackPanel Margin="10">
+                                <Menu>
+                                    <MenuItem Header="Файл">
+                                        <MenuItem Header="Создать"/>
+                                        <MenuItem Header="Открыть"/>
+                                        <MenuItem Header="Выход"/>
+                                    </MenuItem>
+                                    <MenuItem Header="Правка">
+                                        <MenuItem Header="Копировать"/>
+                                        <MenuItem Header="Вставить"/>
+                                    </MenuItem>
+                                </Menu>
+
+                                <TextBlock Text="ПКМ жми" Margin="0,15,0,5"/>
+                                <Border Background="gray" Height="60" Padding="10">
+                                    <Border.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Копировать"/>
+                                            <MenuItem Header="Вставить"/>
+                                            <MenuItem Header="Свойства"/>
+                                        </ContextMenu>
+                                    </Border.ContextMenu>
+                                    <TextBlock Text="Область с контекстным меню"/>
+                                </Border>
+                            </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="containers" Header="Контейнеры компоновки">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Background="#FFE5E5E5" Margin="10">
+                        <TextBlock Text="stackpanel"/>
+                        <!--stackpanle-->
+                            <StackPanel Margin="10">
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Rectangle Width="80" Height="60" Fill="#0078D4" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#107C10" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#D13438" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#00B7C3" Margin="2"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                        <!--wrappanel-->
+                            <StackPanel Margin="10">
+                            <TextBlock Text="wrappanel" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5">
+                                    <WrapPanel>
+                                        <Rectangle Width="80" Height="60" Fill="#0078D4" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#107C10" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#D13438" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#00B7C3" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#0078D4" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle Width="80" Height="60" Fill="#107C10" Margin="2"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+
+                        <!--dockpanel-->
+                            <StackPanel Margin="10">
+                            <TextBlock Text="dockpanel" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="120">
+                                    <DockPanel LastChildFill="True">
+                                        <Rectangle DockPanel.Dock="Top"    Height="25" Fill="#0078D4" Margin="2"/>
+                                        <Rectangle DockPanel.Dock="Bottom" Height="25" Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle DockPanel.Dock="Left"   Width="60"  Fill="#107C10" Margin="2"/>
+                                        <Rectangle DockPanel.Dock="Right"  Width="60"  Fill="#D13438" Margin="2"/>
+                                        <Rectangle Fill="#00B7C3" Margin="2"/>
+                                    </DockPanel>
+                                </Border>
+                            </StackPanel>
+
+                        <!--Grid-->
+                            <StackPanel Margin="10">
+                            <TextBlock Text="Grid" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Rectangle Grid.Row="0" Grid.Column="0" Fill="#0078D4" Margin="2"/>
+                                        <Rectangle Grid.Row="0" Grid.Column="1" Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle Grid.Row="0" Grid.Column="2" Fill="#107C10" Margin="2"/>
+                                        <Rectangle Grid.Row="1" Grid.Column="0" Fill="#D13438" Margin="2"/>
+                                        <Rectangle Grid.Row="1" Grid.Column="1" Fill="#00B7C3" Margin="2"/>
+                                        <Rectangle Grid.Row="1" Grid.Column="2" Fill="#0078D4" Margin="2"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                        <!--uniformgrid-->
+                            <StackPanel Margin="10">
+                            <TextBlock Text="uniformgrid" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                                    <UniformGrid Rows="2" Columns="3">
+                                        <Rectangle Fill="#0078D4" Margin="2"/>
+                                        <Rectangle Fill="#FF8C00" Margin="2"/>
+                                        <Rectangle Fill="#107C10" Margin="2"/>
+                                        <Rectangle Fill="#D13438" Margin="2"/>
+                                        <Rectangle Fill="#00B7C3" Margin="2"/>
+                                        <Rectangle Fill="#0078D4" Margin="2"/>
+                                    </UniformGrid>
+                                </Border>
+                            </StackPanel>
+
+                        <!--canvas-->
+                            <StackPanel Margin="10">
+                            <TextBlock Text="canvas"/>
+
+                                <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                                    <Canvas>
+                                        <Rectangle Canvas.Left="52"  Canvas.Top="52"  Width="80" Height="50" Fill="#0078D4"/>
+                                        <Rectangle Canvas.Left="42" Canvas.Top="42"  Width="80" Height="50" Fill="#FF8C00"/>
+                                        <Rectangle Canvas.Left="67"  Canvas.Top="67"  Width="80" Height="50" Fill="#D13438"/>
+                                    </Canvas>
+                                </Border>
+                            </StackPanel>
+
+                        <!--datagrid-->
+                        <TextBlock Text="datagrid"/>
+                        <DataGrid Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="какойто элемент" Width="*"/>
+                                    <DataGridTextColumn Header="он растягивается"  Width="*"/>
+                                    <DataGridTextColumn Header="это в 2 раза жирнее обычного" Width="2*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
