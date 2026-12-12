@@ -511,43 +511,218 @@
                     <StackPanel Background="#FFE5E5E5" Margin="10">
 
                         <!--кнопки-->
-                            <StackPanel Margin="10">
-                                <TextBlock Text="Обычные кнопки:" FontWeight="Bold" Margin="0,5,0,5"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Content="Основной" Background="#0078D4" Foreground="White" Width="100" Height="30" Margin="5"/>
-                                    <Button Content="Акцентный" Background="#FF8C00" Foreground="White" Width="100" Height="30" Margin="5"/>
-                                    <Button Content="Успех" Background="#107C10" Foreground="White" Width="100" Height="30" Margin="5"/>
-                                    <Button Content="Ошибка" Background="#D13438" Foreground="White" Width="100" Height="30" Margin="5"/>
-                                    <Button Content="Информация" Background="#00B7C3" Foreground="White" Width="100" Height="30" Margin="5"/>
-                                </StackPanel>
+                        <StackPanel Margin="10">
 
-                                <!--пиктограммы-->
-                                <TextBlock Text="пиктограммы:" FontWeight="Bold" Margin="0,15,0,5"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Width="40" Height="40" Margin="5" Background="#0078D4" Foreground="White" FontSize="18" Content="✓"/>
-                                    <Button Width="40" Height="40" Margin="5" Background="#FF8C00" Foreground="White" FontSize="18" Content="★"/>
-                                    <Button Width="40" Height="40" Margin="5" Background="#107C10" Foreground="White" FontSize="18" Content="＋"/>
-                                    <Button Width="40" Height="40" Margin="5" Background="#D13438" Foreground="White" FontSize="18" Content="✕"/>
-                                    <Button Width="40" Height="40" Margin="5" Background="#00B7C3" Foreground="White" FontSize="18" Content="i"/>
-                                </StackPanel>
+                            <TextBlock Text="Обычные кнопки" FontWeight="Bold" Margin="0,5,0,5"/>
 
-                                <!--переключатели-->
-                                <TextBlock Text="Переключатели:" FontWeight="Bold" Margin="0,15,0,5"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <ToggleButton Content="Основной" Width="100" Height="30" Margin="5"
-                                      Background="#0078D4" Foreground="White"/>
-                                    <ToggleButton Content="Акцентный" Width="100" Height="30" Margin="5"
-                                      Background="#FF8C00" Foreground="White"/>
-                                    <ToggleButton Content="Успех" Width="100" Height="30" Margin="5"
-                                      Background="#107C10" Foreground="White"/>
-                                    <ToggleButton Content="Ошибка" Width="100" Height="30" Margin="5"
-                                      Background="#D13438" Foreground="White"/>
-                                    <ToggleButton Content="Информация" Width="100" Height="30" Margin="5"
-                                      Background="#00B7C3" Foreground="White"/>
-                                </StackPanel>
+                            <Grid Margin="0,5,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
 
-                            </StackPanel>
+                                <!-- Заголовки столбцов -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Accent" FontWeight="Bold" Margin="6" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Default" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Pressed" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Loading" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Disabled" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
 
+                                <!--primary-->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="1" Grid.Column="1" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4"/>
+                                <Button Grid.Row="1" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E"/>
+                                <Button Grid.Row="1" Grid.Column="3" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False">
+                                    <Button.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="White"/>
+                                            <TextBlock Text="Кнопка" VerticalAlignment="Center" Foreground="White"/>
+                                        </StackPanel>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="1" Grid.Column="4" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False" />
+
+                                <!--secondary-->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="2" Grid.Column="1" Content="Кнопка" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False">
+                                    <Button.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#FF8C00"/>
+                                            <TextBlock Text="Кнопка" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="2" Grid.Column="4" Content="Кнопка" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False"/>
+
+                                <!--teriary-->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="3" Grid.Column="1" Content="Кнопка" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent" IsEnabled="False">
+                                    <Button.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#107C10"/>
+                                            <TextBlock Text="Кнопка" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="3" Grid.Column="4" Content="Кнопка"
+                                            Width="110" Height="30" Margin="5"
+                                            Background="Transparent" Foreground="#107C10"
+                                            BorderBrush="Transparent"
+                                            IsEnabled="False"/>
+                            </Grid>
+
+
+                            <TextBlock Text="Пиктограммы" FontWeight="Bold" Margin="0,15,0,5"/>
+
+                            <Grid Margin="0,5,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Заголовки столбцов -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Accent" FontWeight="Bold" Margin="6" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Default" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Pressed" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Loading" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Disabled" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+
+                                <!-- primary-->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="1" Grid.Column="1" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4"/>
+                                <Button Grid.Row="1" Grid.Column="2" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E"/>
+                                <Button Grid.Row="1" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False">
+                                    <Button.Content>
+                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="White"/>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="1" Grid.Column="4" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False"/>
+
+                                <!--secondary-->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="2" Grid.Column="1" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False">
+                                    <Button.Content>
+                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="#FF8C00"/>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="2" Grid.Column="4" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False"/>
+
+                                <!--teriary-->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <Button Grid.Row="3" Grid.Column="1" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="2" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent" IsEnabled="False">
+                                    <Button.Content>
+                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="#107C10"/>
+                                    </Button.Content>
+                                </Button>
+
+                                <Button Grid.Row="3" Grid.Column="4" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent" IsEnabled="False"/>
+                            </Grid>
+
+                            <!--переключатели-->
+                            <TextBlock Text="Переключатели" FontWeight="Bold" Margin="0,15,0,5"/>
+
+                            <Grid Margin="0,5,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Заголовки столбцов -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Accent" FontWeight="Bold" Margin="6" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Default" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Pressed" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Loading" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Disabled" FontWeight="Bold" HorizontalAlignment="Center" Margin="6"/>
+
+                                <!-- primary-->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="1" Content="Вкл" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="2" Content="Вкл"  Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E" IsChecked="True"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="3" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False">
+                                    <ToggleButton.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="White"/>
+                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ToggleButton.Content>
+                                </ToggleButton>
+
+                                <ToggleButton Grid.Row="1" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="#0078D4" Foreground="White" BorderBrush="#0078D4" IsEnabled="False"/>
+
+                                <!-- secondary-->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="1" Content="Вкл"  Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="2" Content="Вкл" Width="110" Height="30" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2" IsChecked="True"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False">
+                                    <ToggleButton.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#FF8C00"/>
+                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ToggleButton.Content>
+                                </ToggleButton>
+
+                                <ToggleButton Grid.Row="2" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#FF8C00" BorderBrush="#FF8C00" BorderThickness="2" IsEnabled="False"/>
+
+                                <!-- teriary-->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="1" Content="Вкл" Width="110" Height="30" Margin="5"  Background="Transparent" Foreground="#107C10" BorderBrush="Transparent"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="2" Content="Вкл"  Width="110" Height="30" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent" IsChecked="True"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent" IsEnabled="False">
+                                    <ToggleButton.Content>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#107C10"/>
+                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ToggleButton.Content>
+                                </ToggleButton>
+
+                                <ToggleButton Grid.Row="3" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="#107C10" BorderBrush="Transparent" IsEnabled="False"/>
+                            </Grid>
+
+                        </StackPanel>
+                        
+                        
                         <!--поля ввода-->
                             <Grid Margin="10">
                                 <Grid.ColumnDefinitions>
