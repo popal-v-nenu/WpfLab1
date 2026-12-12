@@ -1,12 +1,13 @@
-﻿<Window
+<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfLab1"
+        xmlns:infrastructure="clr-namespace:WpfLab1.Infrastructure"
         x:Class="WpfLab1.MainWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="900"
+        Title="{DynamicResource WindowTitle}" Height="600" Width="900"
+        Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="{Binding SelectedFont}" 
         FontSize="{Binding FontSize}">
     <Grid>
@@ -18,23 +19,23 @@
         <!-- Панель инструментов: CRUD + копирование/вставка (п.5, п.6 ТЗ) -->
         <ToolBarTray Grid.Row="0">
             <ToolBar>
-                <Button Content="Добавить"   Command="{Binding AddCommand}"/>
-                <Button Content="Удалить"    Command="{Binding DeleteCommand}"/>
-                <Button Content="Изменить"   Command="{Binding UpdateCommand}"/>
+                <Button Content="{DynamicResource Add}"   Command="{Binding AddCommand}"/>
+                <Button Content="{DynamicResource Delete}"    Command="{Binding DeleteCommand}"/>
+                <Button Content="{DynamicResource Edit}"   Command="{Binding UpdateCommand}"/>
                 <Separator/>
-                <Button Content="Копировать" Command="{Binding CopyCommand}"/>
-                <Button Content="Вставить"   Command="{Binding PasteCommand}"/>
+                <Button Content="{DynamicResource Copy}" Command="{Binding CopyCommand}"/>
+                <Button Content="{DynamicResource Paste}"   Command="{Binding PasteCommand}"/>
             </ToolBar>
         </ToolBarTray>
 
-        <TabControl x:Name="Tabs" Grid.Row="1">
+        <TabControl x:Name="Tabs" Grid.Row="1" Margin="10,4,10,10">
 
             <!-- ============ ОСНОВНОЕ ============ -->
-            <TabItem x:Name="general" Header="Основное">
-                <Grid Background="#FFE5E5E5">
-                    <GroupBox x:Name="personalization" Header="Настройки персонализации"
-                              Margin="10" VerticalAlignment="Top">
-                        <Grid Margin="5">
+            <TabItem x:Name="general" Header="{DynamicResource General}">
+                <Grid Background="{DynamicResource PanelBrush}">
+                    <GroupBox x:Name="personalization" Header="{DynamicResource Personalization}"
+                              Margin="14" VerticalAlignment="Top">
+                        <Grid Margin="4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="*"/>
@@ -46,35 +47,35 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <Label Grid.Row="0" Grid.Column="0" Content="Тема"
+                            <Label Grid.Row="0" Grid.Column="0" Content="{DynamicResource Theme}"
                                    HorizontalAlignment="Stretch"/>
                             <!-- Тема -->
                             <ComboBox Grid.Row="1" Grid.Column="0" Margin="0,0,10,0"
-          SelectedItem="{Binding SelectedTheme, UpdateSourceTrigger=PropertyChanged}">
-                                <ComboBoxItem Content="Белая"/>
-                                <ComboBoxItem Content="Чёрная"/>
+          SelectedValuePath="Tag" SelectedValue="{Binding SelectedTheme, UpdateSourceTrigger=PropertyChanged}">
+                                <ComboBoxItem Tag="Light" Content="{DynamicResource Light}"/>
+                                <ComboBoxItem Tag="Dark" Content="{DynamicResource Dark}"/>
                             </ComboBox>
 
-                            <Label Grid.Row="0" Grid.Column="1" Content="Язык"
+                            <Label Grid.Row="0" Grid.Column="1" Content="{DynamicResource Language}"
                                    HorizontalAlignment="Stretch"/>
                             <!-- Язык -->
                             <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,10,0"
-          SelectedItem="{Binding SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
-                                <ComboBoxItem Content="Русский"/>
-                                <ComboBoxItem Content="English"/>
+          SelectedValuePath="Tag" SelectedValue="{Binding SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
+                                <ComboBoxItem Tag="ru" Content="{DynamicResource Russian}"/>
+                                <ComboBoxItem Tag="en" Content="English"/>
                             </ComboBox>
 
                             <!-- Шрифт -->
-                            <Label Grid.Row="0" Grid.Column="2" Content="Шрифт" HorizontalAlignment="Stretch"/>
+                            <Label Grid.Row="0" Grid.Column="2" Content="{DynamicResource Font}" HorizontalAlignment="Stretch"/>
                             <ComboBox Grid.Row="1" Grid.Column="2"
           HorizontalAlignment="Stretch"
           Margin="0,0,10,0"
-          SelectedItem="{Binding SelectedFont, UpdateSourceTrigger=PropertyChanged}">
+          SelectedValuePath="Content" SelectedValue="{Binding SelectedFont, UpdateSourceTrigger=PropertyChanged}">
                                 <ComboBoxItem Content="Segoe UI"/>
                                 <ComboBoxItem Content="Times New Roman"/>
                             </ComboBox>
 
-                            <Label Grid.Row="0" Grid.Column="3" Content="Размер шрифта"
+                            <Label Grid.Row="0" Grid.Column="3" Content="{DynamicResource FontSize}"
                                    HorizontalAlignment="Stretch"/>
                             <!-- Размер шрифта -->
                             <Slider Grid.Row="1" Grid.Column="3" Minimum="12" Maximum="30"
@@ -86,17 +87,31 @@
             </TabItem>
 
             <!-- ============ ЦВЕТОВАЯ ПАЛИТРА ============ -->
-            <TabItem x:Name="colors" Header="Цветовая палитра">
-                <Grid Background="#FFE5E5E5">
-                    <GroupBox Header="Цвета темы" Margin="10">
-                        <Grid Margin="5">
+            <TabItem x:Name="colors" Header="{DynamicResource Palette}">
+                <Grid Background="{DynamicResource PanelBrush}">
+                    <GroupBox Header="{DynamicResource ThemeColors}" Margin="10">
+                        <Grid Margin="4">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <Label Content="{Binding SelectedTheme, StringFormat='Тема приложения: {0}'}" HorizontalAlignment="Stretch" Margin="5,5,5,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="5,5,5,0">
+                                <TextBlock Text="{DynamicResource ThemePrefix}"/>
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{DynamicResource Light}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedTheme}" Value="Dark">
+                                                    <Setter Property="Text" Value="{DynamicResource Dark}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
 
                             <!-- Базовые цвета теперь из библиотеки ресурсов -->
                             <Grid Grid.Row="1" Margin="5,10,5,10">
@@ -109,28 +124,28 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" Margin="5">
-                                    <Label Content="Основной" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="{StaticResource PrimaryBrush}"
+                                    <Label Content="{DynamicResource Primary}" HorizontalAlignment="Center"/>
+                                    <Rectangle Height="50" Stroke="{DynamicResource BorderBrush}" Fill="{DynamicResource PrimaryBrush}"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="5">
-                                    <Label Content="Акцентный" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="{StaticResource AccentBrush}"
+                                    <Label Content="{DynamicResource Accent}" HorizontalAlignment="Center"/>
+                                    <Rectangle Height="50" Stroke="{DynamicResource BorderBrush}" Fill="{DynamicResource AccentBrush}"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Margin="5">
-                                    <Label Content="Успех" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="{StaticResource SuccessBrush}"
+                                    <Label Content="{DynamicResource Success}" HorizontalAlignment="Center"/>
+                                    <Rectangle Height="50" Stroke="{DynamicResource BorderBrush}" Fill="{DynamicResource SuccessBrush}"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="3" Margin="5">
-                                    <Label Content="Ошибка" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="{StaticResource ErrorBrush}"
+                                    <Label Content="{DynamicResource Error}" HorizontalAlignment="Center"/>
+                                    <Rectangle Height="50" Stroke="{DynamicResource BorderBrush}" Fill="{DynamicResource ErrorBrush}"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="4" Margin="5">
-                                    <Label Content="Информация" HorizontalAlignment="Center"/>
-                                    <Rectangle Height="50" Stroke="Black" Fill="{StaticResource InfoBrush}"
+                                    <Label Content="{DynamicResource Info}" HorizontalAlignment="Center"/>
+                                    <Rectangle Height="50" Stroke="{DynamicResource BorderBrush}" Fill="{DynamicResource InfoBrush}"
                                                HorizontalAlignment="Stretch"/>
                                 </StackPanel>
                             </Grid>
@@ -145,373 +160,373 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- синие оттенки -->
-                                <ListBox Grid.Column="0" Margin="2" HorizontalContentAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#E6F2FB"/>
+                                <ListBox Grid.Column="0" Margin="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#E6F2FB"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="230, 242, 251"/>
-                                            <TextBlock Text="синий 10%"/>
+                                            <TextBlock Text="230, 242, 251" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue10}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#CCE4F7"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#CCE4F7"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="204, 228, 247"/>
-                                            <TextBlock Text="синий 20%"/>
+                                            <TextBlock Text="204, 228, 247" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue20}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#99C9EF"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#99C9EF"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="153, 201, 239"/>
-                                            <TextBlock Text="синий 30%"/>
+                                            <TextBlock Text="153, 201, 239" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue30}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#66AEE7"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#66AEE7"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="102, 174, 231"/>
-                                            <TextBlock Text="синий 40%"/>
+                                            <TextBlock Text="102, 174, 231" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue40}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#3393DF"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#3393DF"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="51, 147, 223"/>
-                                            <TextBlock Text="синий 50%"/>
+                                            <TextBlock Text="51, 147, 223" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue50}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="{StaticResource PrimaryBrush}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#0078D4"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 120, 212"/>
-                                            <TextBlock Text="синий 60%"/>
+                                            <TextBlock Text="0, 120, 212" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue60}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#0060AA"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#0060AA"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 96, 170"/>
-                                            <TextBlock Text="синий 70%"/>
+                                            <TextBlock Text="0, 96, 170" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue70}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#00487F"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#00487F"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 72, 127"/>
-                                            <TextBlock Text="синий 80%"/>
+                                            <TextBlock Text="0, 72, 127" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue80}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#003055"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#003055"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 48, 85"/>
-                                            <TextBlock Text="синий 90%"/>
+                                            <TextBlock Text="0, 48, 85" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue90}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#00182A"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#00182A"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 24, 42"/>
-                                            <TextBlock Text="синий 100%"/>
+                                            <TextBlock Text="0, 24, 42" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Blue100}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </DockPanel>
                                 </ListBox>
 
                                 <!-- оранжевые оттенки -->
-                                <ListBox Grid.Column="1" Margin="2" HorizontalContentAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FFF3E6"/>
+                                <ListBox Grid.Column="1" Margin="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FFF3E6"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 243, 230"/>
-                                            <TextBlock Text="оранжевый 10%"/>
+                                            <TextBlock Text="255, 243, 230" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange10}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FFE8CC"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FFE8CC"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 232, 204"/>
-                                            <TextBlock Text="оранжевый 20%"/>
+                                            <TextBlock Text="255, 232, 204" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange20}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FFD199"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FFD199"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 209, 153"/>
-                                            <TextBlock Text="оранжевый 30%"/>
+                                            <TextBlock Text="255, 209, 153" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange30}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FFBA66"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FFBA66"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 186, 102"/>
-                                            <TextBlock Text="оранжевый 40%"/>
+                                            <TextBlock Text="255, 186, 102" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange40}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FFA333"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FFA333"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 163, 51"/>
-                                            <TextBlock Text="оранжевый 50%"/>
+                                            <TextBlock Text="255, 163, 51" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange50}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="{StaticResource AccentBrush}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FF8C00"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="255, 140, 0"/>
-                                            <TextBlock Text="оранжевый 60%"/>
+                                            <TextBlock Text="255, 140, 0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange60}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#CC7000"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#CC7000"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="204, 112, 0"/>
-                                            <TextBlock Text="оранжевый 70%"/>
+                                            <TextBlock Text="204, 112, 0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange70}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#995400"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#995400"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="153, 84, 0"/>
-                                            <TextBlock Text="оранжевый 80%"/>
+                                            <TextBlock Text="153, 84, 0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange80}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#663800"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#663800"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="102, 56, 0"/>
-                                            <TextBlock Text="оранжевый 90%"/>
+                                            <TextBlock Text="102, 56, 0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange90}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#331C00"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#331C00"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="51, 28, 0"/>
-                                            <TextBlock Text="оранжевый 100%"/>
+                                            <TextBlock Text="51, 28, 0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Orange100}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </DockPanel>
                                 </ListBox>
 
                                 <!-- зеленые оттенки -->
-                                <ListBox Grid.Column="2" Margin="2" HorizontalContentAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#E7F2E7"/>
+                                <ListBox Grid.Column="2" Margin="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#E7F2E7"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="231, 242, 231"/>
-                                            <TextBlock Text="зеленый 10%"/>
+                                            <TextBlock Text="231, 242, 231" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green10}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#CFE5CF"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#CFE5CF"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="207, 229, 207"/>
-                                            <TextBlock Text="зеленый 20%"/>
+                                            <TextBlock Text="207, 229, 207" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green20}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#9FCB9F"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#9FCB9F"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="159, 203, 159"/>
-                                            <TextBlock Text="зеленый 30%"/>
+                                            <TextBlock Text="159, 203, 159" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green30}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#6FB16F"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#6FB16F"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="111, 177, 111"/>
-                                            <TextBlock Text="зеленый 40%"/>
+                                            <TextBlock Text="111, 177, 111" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green40}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#3F973F"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#3F973F"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="63, 151, 63"/>
-                                            <TextBlock Text="зеленый 50%"/>
+                                            <TextBlock Text="63, 151, 63" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green50}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="{StaticResource SuccessBrush}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#107C10"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="16, 124, 16"/>
-                                            <TextBlock Text="зеленый 60%"/>
+                                            <TextBlock Text="16, 124, 16" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green60}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#0D630D"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#0D630D"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="13, 99, 13"/>
-                                            <TextBlock Text="зеленый 70%"/>
+                                            <TextBlock Text="13, 99, 13" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green70}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#094A09"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#094A09"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="9, 74, 9"/>
-                                            <TextBlock Text="зеленый 80%"/>
+                                            <TextBlock Text="9, 74, 9" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green80}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#063106"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#063106"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="6, 49, 6"/>
-                                            <TextBlock Text="зеленый 90%"/>
+                                            <TextBlock Text="6, 49, 6" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green90}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#031803"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#031803"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="3, 24, 3"/>
-                                            <TextBlock Text="зеленый 100%"/>
+                                            <TextBlock Text="3, 24, 3" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Green100}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </DockPanel>
                                 </ListBox>
 
                                 <!-- красные оттенки -->
-                                <ListBox Grid.Column="3" Margin="2" HorizontalContentAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#FAE9EA"/>
+                                <ListBox Grid.Column="3" Margin="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#FAE9EA"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="250, 233, 234"/>
-                                            <TextBlock Text="красный 10%"/>
+                                            <TextBlock Text="250, 233, 234" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red10}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#F5D3D5"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#F5D3D5"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="245, 211, 213"/>
-                                            <TextBlock Text="красный 20%"/>
+                                            <TextBlock Text="245, 211, 213" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red20}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#EBA7AB"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#EBA7AB"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="235, 167, 171"/>
-                                            <TextBlock Text="красный 30%"/>
+                                            <TextBlock Text="235, 167, 171" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red30}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#E17B80"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#E17B80"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="225, 123, 128"/>
-                                            <TextBlock Text="красный 40%"/>
+                                            <TextBlock Text="225, 123, 128" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red40}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#D74F55"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#D74F55"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="215, 79, 85"/>
-                                            <TextBlock Text="красный 50%"/>
+                                            <TextBlock Text="215, 79, 85" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red50}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="{StaticResource ErrorBrush}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#D13438"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="209, 52, 56"/>
-                                            <TextBlock Text="красный 60%"/>
+                                            <TextBlock Text="209, 52, 56" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red60}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#A72A2D"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#A72A2D"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="167, 42, 45"/>
-                                            <TextBlock Text="красный 70%"/>
+                                            <TextBlock Text="167, 42, 45" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red70}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#7D1F22"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#7D1F22"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="125, 31, 34"/>
-                                            <TextBlock Text="красный 80%"/>
+                                            <TextBlock Text="125, 31, 34" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red80}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#541517"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#541517"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="84, 21, 23"/>
-                                            <TextBlock Text="красный 90%"/>
+                                            <TextBlock Text="84, 21, 23" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red90}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#2A0A0B"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#2A0A0B"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="42, 10, 11"/>
-                                            <TextBlock Text="красный 100%"/>
+                                            <TextBlock Text="42, 10, 11" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Red100}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </DockPanel>
                                 </ListBox>
 
                                 <!-- голубые оттенки -->
-                                <ListBox Grid.Column="4" Margin="2" HorizontalContentAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#E6F8F9"/>
+                                <ListBox Grid.Column="4" Margin="2" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#E6F8F9"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="230, 248, 249"/>
-                                            <TextBlock Text="голубой 10%"/>
+                                            <TextBlock Text="230, 248, 249" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan10}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#CCF1F3"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#CCF1F3"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="204, 241, 243"/>
-                                            <TextBlock Text="голубой 20%"/>
+                                            <TextBlock Text="204, 241, 243" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan20}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#99E3E7"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#99E3E7"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="153, 227, 231"/>
-                                            <TextBlock Text="голубой 30%"/>
+                                            <TextBlock Text="153, 227, 231" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan30}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#66D5DB"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#66D5DB"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="102, 213, 219"/>
-                                            <TextBlock Text="голубой 40%"/>
+                                            <TextBlock Text="102, 213, 219" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan40}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#33C7CF"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#33C7CF"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="51, 199, 207"/>
-                                            <TextBlock Text="голубой 50%"/>
+                                            <TextBlock Text="51, 199, 207" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan50}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="{StaticResource InfoBrush}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#00B7C3"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 183, 195"/>
-                                            <TextBlock Text="голубой 60%"/>
+                                            <TextBlock Text="0, 183, 195" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan60}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#00929C"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#00929C"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 146, 156"/>
-                                            <TextBlock Text="голубой 70%"/>
+                                            <TextBlock Text="0, 146, 156" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan70}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#006E75"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#006E75"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 110, 117"/>
-                                            <TextBlock Text="голубой 80%"/>
+                                            <TextBlock Text="0, 110, 117" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan80}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#00494E"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#00494E"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 73, 78"/>
-                                            <TextBlock Text="голубой 90%"/>
+                                            <TextBlock Text="0, 73, 78" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan90}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Width="40" Height="40" Fill="#002527"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <Rectangle Width="30" Height="34" Fill="#002527"/>
                                         <StackPanel Margin="5,0,0,0">
-                                            <TextBlock Text="0, 37, 39"/>
-                                            <TextBlock Text="голубой 100%"/>
+                                            <TextBlock Text="0, 37, 39" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{DynamicResource Cyan100}" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </DockPanel>
                                 </ListBox>
                             </Grid>
                         </Grid>
@@ -520,14 +535,14 @@
             </TabItem>
 
             <!-- ============ ЭЛЕМЕНТЫ УПРАВЛЕНИЯ ============ -->
-            <TabItem x:Name="controls" Header="Элементы управления">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Background="#FFE5E5E5" Margin="10">
+            <TabItem x:Name="controls" Header="{DynamicResource Controls}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource PanelBrush}">
+                    <StackPanel Background="{DynamicResource PanelBrush}" Margin="14">
 
                         <!--кнопки-->
                         <StackPanel Margin="10">
 
-                            <TextBlock Text="Обычные кнопки" FontWeight="Bold" Margin="0,5,0,5"/>
+                            <TextBlock Text="{DynamicResource Buttons}" FontWeight="Bold" Margin="0,5,0,5"/>
 
                             <Grid Margin="0,5,0,15">
                                 <Grid.ColumnDefinitions>
@@ -552,50 +567,50 @@
 
                                 <!--primary-->
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="1" Grid.Column="1" Content="Кнопка" Width="110" Style="{StaticResource PrimaryButtonStyle}"/>
-                                <Button Grid.Row="1" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E"/>
+                                <Button Grid.Row="1" Grid.Column="1" Content="{DynamicResource Button}" Width="110" Style="{StaticResource PrimaryButtonStyle}"/>
+                                <Button Grid.Row="1" Grid.Column="2" Content="{DynamicResource Button}" Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E"/>
                                 <Button Grid.Row="1" Grid.Column="3" Width="110" Height="30" Margin="5" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False">
                                     <Button.Content>
                                         <StackPanel Orientation="Horizontal">
                                             <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="White"/>
-                                            <TextBlock Text="Кнопка" VerticalAlignment="Center" Foreground="White"/>
+                                            <TextBlock Text="{DynamicResource Button}" VerticalAlignment="Center" Foreground="White"/>
                                         </StackPanel>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="1" Grid.Column="4" Content="Кнопка" Width="110" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False"/>
+                                <Button Grid.Row="1" Grid.Column="4" Content="{DynamicResource Button}" Width="110" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False"/>
 
                                 <!--secondary-->
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="2" Grid.Column="1" Content="Кнопка" Width="110" Style="{StaticResource AccentButtonStyle}"/>
-                                <Button Grid.Row="2" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="1" Content="{DynamicResource Button}" Width="110" Style="{StaticResource AccentButtonStyle}"/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="{DynamicResource Button}" Width="110" Height="30" Margin="5" Background="{DynamicResource AccentPressedBrush}" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"/>
                                 <Button Grid.Row="2" Grid.Column="3" Width="110" Height="30" Margin="5" Style="{StaticResource AccentButtonStyle}" IsEnabled="False">
                                     <Button.Content>
                                         <StackPanel Orientation="Horizontal">
-                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#FF8C00"/>
-                                            <TextBlock Text="Кнопка" VerticalAlignment="Center"/>
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="{DynamicResource AccentBrush}"/>
+                                            <TextBlock Text="{DynamicResource Button}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="2" Grid.Column="4" Content="Кнопка" Width="110" Style="{StaticResource AccentButtonStyle}" IsEnabled="False"/>
+                                <Button Grid.Row="2" Grid.Column="4" Content="{DynamicResource Button}" Width="110" Style="{StaticResource AccentButtonStyle}" IsEnabled="False"/>
 
                                 <!--tertiary-->
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="3" Grid.Column="1" Content="Кнопка" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent"/>
-                                <Button Grid.Row="3" Grid.Column="2" Content="Кнопка" Width="110" Height="30" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent"/>
-                                <Button Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
+                                <Button Grid.Row="3" Grid.Column="1" Content="{DynamicResource Button}" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="2" Content="{DynamicResource Button}" Width="110" Height="30" Margin="5" Background="{DynamicResource SuccessPressedBrush}" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
                                     <Button.Content>
                                         <StackPanel Orientation="Horizontal">
-                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#107C10"/>
-                                            <TextBlock Text="Кнопка" VerticalAlignment="Center"/>
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="{DynamicResource SuccessBrush}"/>
+                                            <TextBlock Text="{DynamicResource Button}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="3" Grid.Column="4" Content="Кнопка" Width="110" Height="30" Margin="5"
-                                        Background="Transparent" Foreground="{StaticResource SuccessBrush}"
+                                <Button Grid.Row="3" Grid.Column="4" Content="{DynamicResource Button}" Width="110" Height="30" Margin="5"
+                                        Background="Transparent" Foreground="{DynamicResource SuccessBrush}"
                                         BorderBrush="Transparent" IsEnabled="False"/>
                             </Grid>
 
-                            <TextBlock Text="Пиктограммы" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <TextBlock Text="{DynamicResource Icons}" FontWeight="Bold" Margin="0,15,0,5"/>
 
                             <Grid Margin="0,5,0,15">
                                 <Grid.ColumnDefinitions>
@@ -620,40 +635,40 @@
 
                                 <!-- primary-->
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="1" Grid.Column="1" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}"/>
+                                <Button Grid.Row="1" Grid.Column="1" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}"/>
                                 <Button Grid.Row="1" Grid.Column="2" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E"/>
-                                <Button Grid.Row="1" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}" IsEnabled="False">
+                                <Button Grid.Row="1" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}" IsEnabled="False">
                                     <Button.Content>
                                         <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="White"/>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="1" Grid.Column="4" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}" IsEnabled="False"/>
+                                <Button Grid.Row="1" Grid.Column="4" Content="✓" FontSize="18" Width="40" Height="40" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}" IsEnabled="False"/>
 
                                 <!--secondary-->
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="2" Grid.Column="1" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"/>
-                                <Button Grid.Row="2" Grid.Column="2" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2"/>
-                                <Button Grid.Row="2" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" IsEnabled="False">
+                                <Button Grid.Row="2" Grid.Column="1" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="{DynamicResource AccentPressedBrush}" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"/>
+                                <Button Grid.Row="2" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" IsEnabled="False">
                                     <Button.Content>
-                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="#FF8C00"/>
+                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="{DynamicResource AccentBrush}"/>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="2" Grid.Column="4" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" IsEnabled="False"/>
+                                <Button Grid.Row="2" Grid.Column="4" Content="★" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" IsEnabled="False"/>
 
                                 <!--teriary-->
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <Button Grid.Row="3" Grid.Column="1" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent"/>
-                                <Button Grid.Row="3" Grid.Column="2" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent"/>
-                                <Button Grid.Row="3" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
+                                <Button Grid.Row="3" Grid.Column="1" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="2" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="{DynamicResource SuccessPressedBrush}" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent"/>
+                                <Button Grid.Row="3" Grid.Column="3" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
                                     <Button.Content>
-                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="#107C10"/>
+                                        <ProgressBar IsIndeterminate="True" Width="18" Height="18" Foreground="{DynamicResource SuccessBrush}"/>
                                     </Button.Content>
                                 </Button>
-                                <Button Grid.Row="3" Grid.Column="4" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False"/>
+                                <Button Grid.Row="3" Grid.Column="4" Content="＋" FontSize="18" Width="40" Height="40" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False"/>
                             </Grid>
 
                             <!--переключатели-->
-                            <TextBlock Text="Переключатели" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <TextBlock Text="{DynamicResource Toggles}" FontWeight="Bold" Margin="0,15,0,5"/>
 
                             <Grid Margin="0,5,0,15">
                                 <Grid.ColumnDefinitions>
@@ -678,45 +693,45 @@
 
                                 <!-- primary-->
                                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <ToggleButton Grid.Row="1" Grid.Column="1" Content="Вкл" Width="110" Height="30" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}"/>
-                                <ToggleButton Grid.Row="1" Grid.Column="2" Content="Вкл" Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E" IsChecked="True"/>
-                                <ToggleButton Grid.Row="1" Grid.Column="3" Width="110" Height="30" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}" IsEnabled="False">
+                                <ToggleButton Grid.Row="1" Grid.Column="1" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="2" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="#005A9E" Foreground="White" BorderBrush="#005A9E" IsChecked="True"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="3" Width="110" Height="30" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}" IsEnabled="False">
                                     <ToggleButton.Content>
                                         <StackPanel Orientation="Horizontal">
                                             <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="White"/>
-                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource On}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ToggleButton.Content>
                                 </ToggleButton>
-                                <ToggleButton Grid.Row="1" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="{StaticResource PrimaryBrush}" Foreground="White" BorderBrush="{StaticResource PrimaryBrush}" IsEnabled="False"/>
+                                <ToggleButton Grid.Row="1" Grid.Column="4" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderBrush="{DynamicResource PrimaryBrush}" IsEnabled="False"/>
 
                                 <!-- secondary-->
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Secondary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <ToggleButton Grid.Row="2" Grid.Column="1" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"/>
-                                <ToggleButton Grid.Row="2" Grid.Column="2" Content="Вкл" Width="110" Height="30" Margin="5" Background="#FFE8CC" Foreground="#CC7000" BorderBrush="#CC7000" BorderThickness="2" IsChecked="True"/>
-                                <ToggleButton Grid.Row="2" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" IsEnabled="False">
+                                <ToggleButton Grid.Row="2" Grid.Column="1" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="2" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="{DynamicResource AccentPressedBrush}" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" IsChecked="True"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" IsEnabled="False">
                                     <ToggleButton.Content>
                                         <StackPanel Orientation="Horizontal">
-                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#FF8C00"/>
-                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="{DynamicResource AccentBrush}"/>
+                                            <TextBlock Text="{DynamicResource On}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ToggleButton.Content>
                                 </ToggleButton>
-                                <ToggleButton Grid.Row="2" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource AccentBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" IsEnabled="False"/>
+                                <ToggleButton Grid.Row="2" Grid.Column="4" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" IsEnabled="False"/>
 
                                 <!-- teriary-->
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Tertiary" FontWeight="SemiBold" Margin="6" VerticalAlignment="Center"/>
-                                <ToggleButton Grid.Row="3" Grid.Column="1" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent"/>
-                                <ToggleButton Grid.Row="3" Grid.Column="2" Content="Вкл" Width="110" Height="30" Margin="5" Background="#CFE5CF" Foreground="#0D630D" BorderBrush="Transparent" IsChecked="True"/>
-                                <ToggleButton Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
+                                <ToggleButton Grid.Row="3" Grid.Column="1" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="2" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="{DynamicResource SuccessPressedBrush}" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsChecked="True"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="3" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False">
                                     <ToggleButton.Content>
                                         <StackPanel Orientation="Horizontal">
-                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="#107C10"/>
-                                            <TextBlock Text="Вкл" VerticalAlignment="Center"/>
+                                            <ProgressBar IsIndeterminate="True" Width="16" Height="16" Margin="0,0,8,0" Foreground="{DynamicResource SuccessBrush}"/>
+                                            <TextBlock Text="{DynamicResource On}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ToggleButton.Content>
                                 </ToggleButton>
-                                <ToggleButton Grid.Row="3" Grid.Column="4" Content="Вкл" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{StaticResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False"/>
+                                <ToggleButton Grid.Row="3" Grid.Column="4" Content="{DynamicResource On}" Width="110" Height="30" Margin="5" Background="Transparent" Foreground="{DynamicResource SuccessBrush}" BorderBrush="Transparent" IsEnabled="False"/>
                             </Grid>
                         </StackPanel>
 
@@ -736,24 +751,24 @@
 
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="ListBox:" FontWeight="Bold" Margin="0,5"/>
                             <ListBox Grid.Row="1" Grid.Column="0" Height="80" Margin="0,0,10,10">
-                                <ListBoxItem Content="листбокс1"/>
-                                <ListBoxItem Content="листбокс2"/>
-                                <ListBoxItem Content="листбокс3"/>
-                                <ListBoxItem Content="листбокс4"/>
-                                <ListBoxItem Content="листбокс5"/>
+                                <ListBoxItem Content="{DynamicResource ListItem1}"/>
+                                <ListBoxItem Content="{DynamicResource ListItem2}"/>
+                                <ListBoxItem Content="{DynamicResource ListItem3}"/>
+                                <ListBoxItem Content="{DynamicResource ListItem4}"/>
+                                <ListBoxItem Content="{DynamicResource ListItem5}"/>
                             </ListBox>
 
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="ComboBox:" FontWeight="Bold" Margin="0,5"/>
                             <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" SelectedIndex="0">
-                                <ComboBoxItem Content="чтото1"/>
-                                <ComboBoxItem Content="чтото2"/>
-                                <ComboBoxItem Content="чтото3"/>
-                                <ComboBoxItem Content="чтото4"/>
-                                <ComboBoxItem Content="забыл"/>
+                                <ComboBoxItem Content="{DynamicResource Option1}"/>
+                                <ComboBoxItem Content="{DynamicResource Option2}"/>
+                                <ComboBoxItem Content="{DynamicResource Option3}"/>
+                                <ComboBoxItem Content="{DynamicResource Option4}"/>
+                                <ComboBoxItem Content="{DynamicResource Forgot}"/>
                             </ComboBox>
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="TextBox:" FontWeight="Bold" Margin="0,5"/>
-                            <TextBox Grid.Row="3" Grid.Column="0" Margin="0,0,10,10" Text="Введите текст"/>
+                            <TextBox Grid.Row="3" Grid.Column="0" Margin="0,0,10,10" Text="{DynamicResource TypeText}"/>
 
                             <TextBlock Grid.Row="2" Grid.Column="1" Text="PasswordBox:" FontWeight="Bold" Margin="0,5"/>
                             <PasswordBox Grid.Row="3" Grid.Column="1" Margin="10" Password="12345"/>
@@ -764,76 +779,116 @@
 
                         <!--тексты-->
                         <StackPanel Margin="10">
-                            <TextBlock Text="текст который может переносится" TextWrapping="Wrap"/>
-                            <Label Content="просто Label он не умеет так"/>
+                            <TextBlock Text="{DynamicResource WrappingText}" TextWrapping="Wrap"/>
+                            <Label Content="{DynamicResource LabelSample}"/>
                         </StackPanel>
 
                         <!--treeview-->
                         <TreeView Margin="10" Height="150">
-                            <TreeViewItem Header="Основной" IsExpanded="True">
-                                <TreeViewItem Header="синий 10%"/>
-                                <TreeViewItem Header="синий 50%"/>
-                                <TreeViewItem Header="синий 100%"/>
+                            <TreeViewItem Header="{DynamicResource Primary}" IsExpanded="True">
+                                <TreeViewItem Header="{DynamicResource Blue10}"/>
+                                <TreeViewItem Header="{DynamicResource Blue50}"/>
+                                <TreeViewItem Header="{DynamicResource Blue100}"/>
                             </TreeViewItem>
-                            <TreeViewItem Header="Акцентный">
-                                <TreeViewItem Header="оранжевый 50%"/>
-                                <TreeViewItem Header="оранжевый 100%"/>
+                            <TreeViewItem Header="{DynamicResource Accent}">
+                                <TreeViewItem Header="{DynamicResource Orange50}"/>
+                                <TreeViewItem Header="{DynamicResource Orange100}"/>
                             </TreeViewItem>
                         </TreeView>
 
                         <!--таблица 1: привязана к ViewModel (п.5 ТЗ)-->
-                        <TextBlock Text="Таблица 1 (источник для копирования):" FontWeight="Bold" Margin="10,5"/>
-                        <DataGrid ItemsSource="{Binding Table1}"
+                        <TextBlock Text="{DynamicResource SourceTable}" FontWeight="Bold" Margin="10,5"/>
+                        <DataGrid x:Name="ColorTable" ItemsSource="{Binding Table1}"
                                   SelectedItem="{Binding SelectedEntry1, Mode=TwoWay}"
                                   AutoGenerateColumns="False" CanUserAddRows="False"
                                   Margin="10" Height="150">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Роль" Binding="{Binding Role, Mode=TwoWay}" Width="*"/>
-                                <DataGridTextColumn Header="Hex"  Binding="{Binding Hex, Mode=TwoWay}" Width="*"/>
-                                <DataGridTextColumn Header="RGB"  Binding="{Binding Rgb, Mode=TwoWay}" Width="*"/>
+                                <DataGridTextColumn Binding="{Binding Role, Mode=TwoWay}" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Header>
+                                        <TextBlock Text="{DynamicResource Role}"/>
+                                    </DataGridTextColumn.Header>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Hex" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Binding>
+                                        <Binding Path="Hex" Mode="TwoWay">
+                                            <Binding.ValidationRules>
+                                                <infrastructure:ColorValidationRule IsHex="True"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </DataGridTextColumn.Binding>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="RGB" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Binding>
+                                        <Binding Path="Rgb" Mode="TwoWay">
+                                            <Binding.ValidationRules>
+                                                <infrastructure:ColorValidationRule/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </DataGridTextColumn.Binding>
+                                </DataGridTextColumn>
                             </DataGrid.Columns>
                         </DataGrid>
 
                         <!--таблица 2: цель для вставки (п.6 ТЗ)-->
-                        <TextBlock Text="Таблица 2 (цель для вставки):" FontWeight="Bold" Margin="10,5"/>
+                        <TextBlock Text="{DynamicResource DestinationTable}" FontWeight="Bold" Margin="10,5"/>
                         <DataGrid ItemsSource="{Binding Table2}"
                                   SelectedItem="{Binding SelectedEntry2, Mode=TwoWay}"
                                   AutoGenerateColumns="False" CanUserAddRows="False"
                                   Margin="10" Height="150">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Роль" Binding="{Binding Role, Mode=TwoWay}" Width="*"/>
-                                <DataGridTextColumn Header="Hex"  Binding="{Binding Hex, Mode=TwoWay}" Width="*"/>
-                                <DataGridTextColumn Header="RGB"  Binding="{Binding Rgb, Mode=TwoWay}" Width="*"/>
+                                <DataGridTextColumn Binding="{Binding Role, Mode=TwoWay}" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Header>
+                                        <TextBlock Text="{DynamicResource Role}"/>
+                                    </DataGridTextColumn.Header>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Hex" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Binding>
+                                        <Binding Path="Hex" Mode="TwoWay">
+                                            <Binding.ValidationRules>
+                                                <infrastructure:ColorValidationRule IsHex="True"/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </DataGridTextColumn.Binding>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="RGB" EditingElementStyle="{StaticResource ColorEditorStyle}" Width="*">
+                                    <DataGridTextColumn.Binding>
+                                        <Binding Path="Rgb" Mode="TwoWay">
+                                            <Binding.ValidationRules>
+                                                <infrastructure:ColorValidationRule/>
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </DataGridTextColumn.Binding>
+                                </DataGridTextColumn>
                             </DataGrid.Columns>
                         </DataGrid>
 
                         <!--progressbar-->
                         <StackPanel Margin="10">
-                            <TextBlock Text="Основной:" Margin="0,5"/>
-                            <ProgressBar Value="60" Height="20" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource PrimaryLabel}" Margin="0,5"/>
+                            <ProgressBar Value="60" Height="20" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Акцентный:" Margin="0,5"/>
-                            <ProgressBar Value="50" Height="20" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource AccentLabel}" Margin="0,5"/>
+                            <ProgressBar Value="50" Height="20" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Успех:" Margin="0,5"/>
-                            <ProgressBar Value="100" Height="20" Foreground="{StaticResource SuccessBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource SuccessLabel}" Margin="0,5"/>
+                            <ProgressBar Value="100" Height="20" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Ошибка:" Margin="0,5"/>
-                            <ProgressBar Value="30" Height="20" Foreground="{StaticResource ErrorBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource ErrorLabel}" Margin="0,5"/>
+                            <ProgressBar Value="30" Height="20" Foreground="{DynamicResource ErrorBrush}" Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Информация:" Margin="0,5"/>
-                            <ProgressBar Value="75" Height="20" Foreground="{StaticResource InfoBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource InfoLabel}" Margin="0,5"/>
+                            <ProgressBar Value="75" Height="20" Foreground="{DynamicResource InfoBrush}" Margin="0,0,0,10"/>
                         </StackPanel>
 
                         <!--подсказки-->
                         <StackPanel Margin="10" Orientation="Horizontal">
-                            <Button Content="Наведи на меня" Width="150" Height="30" Margin="5" ToolTip="ну и зачем?"/>
-                            <Button Content="другая подсказка" Width="150" Height="30" Margin="5">
+                            <Button Content="{DynamicResource Hover}" Width="150" Height="30" Margin="5" ToolTip="{DynamicResource TooltipSample}"/>
+                            <Button Content="{DynamicResource AnotherTooltip}" Width="150" Height="30" Margin="5">
                                 <Button.ToolTip>
                                     <StackPanel>
-                                        <TextBlock Text="тут несколько элементов" FontWeight="Bold"/>
-                                        <TextBlock Text="просто квадрат"/>
-                                        <Rectangle Height="20" Width="20" Fill="{StaticResource PrimaryBrush}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="{DynamicResource SeveralElements}" FontWeight="Bold"/>
+                                        <TextBlock Text="{DynamicResource Square}"/>
+                                        <Rectangle Height="20" Width="20" Fill="{DynamicResource PrimaryBrush}" Margin="0,5,0,0"/>
                                     </StackPanel>
                                 </Button.ToolTip>
                             </Button>
@@ -842,27 +897,27 @@
                         <!--меню-->
                         <StackPanel Margin="10">
                             <Menu>
-                                <MenuItem Header="Файл">
-                                    <MenuItem Header="Создать"/>
-                                    <MenuItem Header="Открыть"/>
-                                    <MenuItem Header="Выход"/>
+                                <MenuItem Header="{DynamicResource File}">
+                                    <MenuItem Header="{DynamicResource New}"/>
+                                    <MenuItem Header="{DynamicResource Open}"/>
+                                    <MenuItem Header="{DynamicResource Exit}"/>
                                 </MenuItem>
-                                <MenuItem Header="Правка">
-                                    <MenuItem Header="Копировать" Command="{Binding CopyCommand}"/>
-                                    <MenuItem Header="Вставить" Command="{Binding PasteCommand}"/>
+                                <MenuItem Header="{DynamicResource EditMenu}">
+                                    <MenuItem Header="{DynamicResource Copy}" Command="{Binding CopyCommand}"/>
+                                    <MenuItem Header="{DynamicResource Paste}" Command="{Binding PasteCommand}"/>
                                 </MenuItem>
                             </Menu>
 
-                            <TextBlock Text="ПКМ жми" Margin="0,15,0,5"/>
-                            <Border Background="gray" Height="60" Padding="10">
+                            <TextBlock Text="{DynamicResource RightClick}" Margin="0,15,0,5"/>
+                            <Border Background="{DynamicResource SurfaceBrush}" Height="60" Padding="10">
                                 <Border.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Копировать" Command="{Binding CopyCommand}"/>
-                                        <MenuItem Header="Вставить" Command="{Binding PasteCommand}"/>
-                                        <MenuItem Header="Свойства"/>
+                                        <MenuItem Header="{DynamicResource Copy}" Command="{Binding CopyCommand}"/>
+                                        <MenuItem Header="{DynamicResource Paste}" Command="{Binding PasteCommand}"/>
+                                        <MenuItem Header="{DynamicResource Properties}"/>
                                     </ContextMenu>
                                 </Border.ContextMenu>
-                                <TextBlock Text="Область с контекстным меню"/>
+                                <TextBlock Text="{DynamicResource ContextMenuArea}"/>
                             </Border>
                         </StackPanel>
                     </StackPanel>
@@ -870,20 +925,20 @@
             </TabItem>
 
             <!-- ============ КОНТЕЙНЕРЫ КОМПОНОВКИ ============ -->
-            <TabItem x:Name="containers" Header="Контейнеры компоновки">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Background="#FFE5E5E5" Margin="10">
+            <TabItem x:Name="containers" Header="{DynamicResource Containers}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource PanelBrush}">
+                    <StackPanel Background="{DynamicResource PanelBrush}" Margin="14">
 
                         <!--stackpanel-->
                         <StackPanel Margin="10">
                             <TextBlock Text="stackpanel"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5">
                                 <StackPanel Orientation="Horizontal">
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource SuccessBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource ErrorBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource InfoBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource ErrorBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource InfoBrush}" Margin="2"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -891,16 +946,16 @@
                         <!--wrappanel-->
                         <StackPanel Margin="10">
                             <TextBlock Text="wrappanel" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5">
                                 <WrapPanel>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource SuccessBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource ErrorBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource InfoBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle Width="80" Height="60" Fill="{StaticResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource ErrorBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource InfoBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle Width="80" Height="60" Fill="{DynamicResource SuccessBrush}" Margin="2"/>
                                 </WrapPanel>
                             </Border>
                         </StackPanel>
@@ -908,13 +963,13 @@
                         <!--dockpanel-->
                         <StackPanel Margin="10">
                             <TextBlock Text="dockpanel" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="120">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5" Height="120">
                                 <DockPanel LastChildFill="True">
-                                    <Rectangle DockPanel.Dock="Top"    Height="25" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle DockPanel.Dock="Bottom" Height="25" Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle DockPanel.Dock="Left"   Width="60"  Fill="{StaticResource SuccessBrush}" Margin="2"/>
-                                    <Rectangle DockPanel.Dock="Right"  Width="60"  Fill="{StaticResource ErrorBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource InfoBrush}" Margin="2"/>
+                                    <Rectangle DockPanel.Dock="Top"    Height="25" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle DockPanel.Dock="Bottom" Height="25" Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle DockPanel.Dock="Left"   Width="60"  Fill="{DynamicResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle DockPanel.Dock="Right"  Width="60"  Fill="{DynamicResource ErrorBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource InfoBrush}" Margin="2"/>
                                 </DockPanel>
                             </Border>
                         </StackPanel>
@@ -922,7 +977,7 @@
                         <!--Grid-->
                         <StackPanel Margin="10">
                             <TextBlock Text="Grid" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5" Height="150">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="*"/>
@@ -934,12 +989,12 @@
                                         <ColumnDefinition Width="2*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Rectangle Grid.Row="0" Grid.Column="0" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle Grid.Row="0" Grid.Column="1" Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{StaticResource SuccessBrush}" Margin="2"/>
-                                    <Rectangle Grid.Row="1" Grid.Column="0" Fill="{StaticResource ErrorBrush}" Margin="2"/>
-                                    <Rectangle Grid.Row="1" Grid.Column="1" Fill="{StaticResource InfoBrush}" Margin="2"/>
-                                    <Rectangle Grid.Row="1" Grid.Column="2" Fill="{StaticResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="0" Grid.Column="0" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="0" Grid.Column="1" Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{DynamicResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="1" Grid.Column="0" Fill="{DynamicResource ErrorBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="1" Grid.Column="1" Fill="{DynamicResource InfoBrush}" Margin="2"/>
+                                    <Rectangle Grid.Row="1" Grid.Column="2" Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
                                 </Grid>
                             </Border>
                         </StackPanel>
@@ -947,14 +1002,14 @@
                         <!--uniformgrid-->
                         <StackPanel Margin="10">
                             <TextBlock Text="uniformgrid" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5" Height="150">
                                 <UniformGrid Rows="2" Columns="3">
-                                    <Rectangle Fill="{StaticResource PrimaryBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource AccentBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource SuccessBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource ErrorBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource InfoBrush}" Margin="2"/>
-                                    <Rectangle Fill="{StaticResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource AccentBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource SuccessBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource ErrorBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource InfoBrush}" Margin="2"/>
+                                    <Rectangle Fill="{DynamicResource PrimaryBrush}" Margin="2"/>
                                 </UniformGrid>
                             </Border>
                         </StackPanel>
@@ -962,11 +1017,11 @@
                         <!--canvas-->
                         <StackPanel Margin="10">
                             <TextBlock Text="canvas"/>
-                            <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="150">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5" Height="150">
                                 <Canvas>
-                                    <Rectangle Canvas.Left="52" Canvas.Top="52" Width="80" Height="50" Fill="{StaticResource PrimaryBrush}"/>
-                                    <Rectangle Canvas.Left="42" Canvas.Top="42" Width="80" Height="50" Fill="{StaticResource AccentBrush}"/>
-                                    <Rectangle Canvas.Left="67" Canvas.Top="67" Width="80" Height="50" Fill="{StaticResource ErrorBrush}"/>
+                                    <Rectangle Canvas.Left="52" Canvas.Top="52" Width="80" Height="50" Fill="{DynamicResource PrimaryBrush}"/>
+                                    <Rectangle Canvas.Left="42" Canvas.Top="42" Width="80" Height="50" Fill="{DynamicResource AccentBrush}"/>
+                                    <Rectangle Canvas.Left="67" Canvas.Top="67" Width="80" Height="50" Fill="{DynamicResource ErrorBrush}"/>
                                 </Canvas>
                             </Border>
                         </StackPanel>
@@ -975,36 +1030,36 @@
             </TabItem>
 
             <!-- ============ ПРИВЯЗКИ (п.8 ТЗ) ============ -->
-            <TabItem Header="Привязки">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Background="#FFE5E5E5" Margin="10">
+            <TabItem Header="{DynamicResource Bindings}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource PanelBrush}">
+                    <StackPanel Background="{DynamicResource PanelBrush}" Margin="14">
 
                         <!-- OneWay: источник -> цель -->
-                        <TextBlock Text="OneWay (TextBlock следует за TextBox):" FontWeight="Bold" Margin="0,10,0,5"/>
-                        <TextBox x:Name="SourceBox" Text="Исходный текст" Margin="0,0,0,5"/>
+                        <TextBlock Text="{DynamicResource OneWay}" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="SourceBox" Text="{DynamicResource InitialText}" Margin="0,0,0,5"/>
                         <TextBlock Text="{Binding ElementName=SourceBox, Path=Text, Mode=OneWay}"/>
 
                         <!-- TwoWay: в обе стороны -->
-                        <TextBlock Text="TwoWay (два TextBox синхронизированы):" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBlock Text="{DynamicResource TwoWay}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBox x:Name="TwoWayBox1" Margin="0,0,0,5"
                                  Text="{Binding ElementName=TwoWayBox2, Path=Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBox x:Name="TwoWayBox2" Text=""/>
 
                         <!-- OneWayToSource: цель -> источник -->
-                        <TextBlock Text="OneWayToSource (ввод в TextBox меняет TextBlock):" FontWeight="Bold" Margin="0,10,0,5"/>
-                        <TextBlock x:Name="ReadOnlyBox" Text="Измени текст в TextBox ниже" Margin="0,0,0,5"/>
+                        <TextBlock Text="{DynamicResource OneWayToSource}" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBlock x:Name="ReadOnlyBox" Text="{DynamicResource OneWayPrompt}" Margin="0,0,0,5"/>
                         <TextBox Text="{Binding ElementName=ReadOnlyBox, Path=Text, Mode=OneWayToSource}"/>
 
                         <!-- OneTime -->
-                        <TextBlock Text="OneTime (значение фиксируется один раз при загрузке):" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBlock Text="{DynamicResource OneTime}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBlock Text="{Binding ElementName=SourceBox, Path=Text, Mode=OneTime}"/>
 
                         <!-- LostFocus vs PropertyChanged -->
-                        <TextBlock Text="UpdateSourceTrigger: LostFocus (обновление при потере фокуса):" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <TextBlock Text="{DynamicResource LostFocus}" FontWeight="Bold" Margin="0,10,0,5"/>
                         <TextBox x:Name="FocusBox" Margin="0,0,0,5"
                                  Text="{Binding ElementName=FocusEcho, Path=Text, UpdateSourceTrigger=LostFocus}"/>
                         <TextBlock x:Name="FocusEcho" Text=""/>
-                        <TextBlock Text="(в отличие от PropertyChanged выше — здесь обновление происходит только после ухода из поля)" FontStyle="Italic" Margin="0,5,0,0"/>
+                        <TextBlock Text="{DynamicResource LostFocusNote}" FontStyle="Italic" Margin="0,5,0,0"/>
 
                     </StackPanel>
                 </ScrollViewer>

@@ -6,6 +6,8 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/AppResources;component/Themes/Styles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/AppResources;component/Themes/Light.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/AppResources;component/Themes/Strings.ru.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
