@@ -6,7 +6,9 @@
         xmlns:local="clr-namespace:WpfLab1"
         x:Class="WpfLab1.MainWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="900">
+        Title="MainWindow" Height="600" Width="900"
+        FontFamily="{Binding SelectedFont}" 
+        FontSize="{Binding FontSize}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -46,40 +48,38 @@
 
                             <Label Grid.Row="0" Grid.Column="0" Content="Тема"
                                    HorizontalAlignment="Stretch"/>
-                            <ComboBox Grid.Row="1" Grid.Column="0"
-                                      HorizontalAlignment="Stretch"
-                                      Margin="0,0,10,0"
-                                      SelectedIndex="0">
+                            <!-- Тема -->
+                            <ComboBox Grid.Row="1" Grid.Column="0" Margin="0,0,10,0"
+          SelectedItem="{Binding SelectedTheme, UpdateSourceTrigger=PropertyChanged}">
                                 <ComboBoxItem Content="Белая"/>
                                 <ComboBoxItem Content="Чёрная"/>
                             </ComboBox>
 
                             <Label Grid.Row="0" Grid.Column="1" Content="Язык"
                                    HorizontalAlignment="Stretch"/>
-                            <ComboBox Grid.Row="1" Grid.Column="1"
-                                      HorizontalAlignment="Stretch"
-                                      Margin="0,0,10,0"
-                                      SelectedIndex="0">
+                            <!-- Язык -->
+                            <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,10,0"
+          SelectedItem="{Binding SelectedLanguage, UpdateSourceTrigger=PropertyChanged}">
                                 <ComboBoxItem Content="Русский"/>
                                 <ComboBoxItem Content="English"/>
                             </ComboBox>
 
-                            <Label Grid.Row="0" Grid.Column="2" Content="Шрифт"
-                                   HorizontalAlignment="Stretch"/>
+                            <!-- Шрифт -->
+                            <Label Grid.Row="0" Grid.Column="2" Content="Шрифт" HorizontalAlignment="Stretch"/>
                             <ComboBox Grid.Row="1" Grid.Column="2"
-                                      HorizontalAlignment="Stretch"
-                                      Margin="0,0,10,0"
-                                      SelectedIndex="0">
+          HorizontalAlignment="Stretch"
+          Margin="0,0,10,0"
+          SelectedItem="{Binding SelectedFont, UpdateSourceTrigger=PropertyChanged}">
                                 <ComboBoxItem Content="Segoe UI"/>
-                                <ComboBoxItem Content="Times New Roman" FontFamily="Times New Roman"/>
+                                <ComboBoxItem Content="Times New Roman"/>
                             </ComboBox>
 
                             <Label Grid.Row="0" Grid.Column="3" Content="Размер шрифта"
                                    HorizontalAlignment="Stretch"/>
-                            <Slider Grid.Row="1" Grid.Column="3"
-                                    HorizontalAlignment="Stretch"
-                                    Minimum="12" Maximum="30"
-                                    VerticalAlignment="Center"/>
+                            <!-- Размер шрифта -->
+                            <Slider Grid.Row="1" Grid.Column="3" Minimum="12" Maximum="30"
+        Value="{Binding FontSize, UpdateSourceTrigger=PropertyChanged}" 
+        VerticalAlignment="Center"/>
                         </Grid>
                     </GroupBox>
                 </Grid>
@@ -96,10 +96,7 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <Label x:Name="LabelThemeColor"
-                                   Content="Тема приложения: белая"
-                                   HorizontalAlignment="Stretch"
-                                   Margin="5,5,5,0"/>
+                            <Label Content="{Binding SelectedTheme, StringFormat='Тема приложения: {0}'}" HorizontalAlignment="Stretch" Margin="5,5,5,0"/>
 
                             <!-- Базовые цвета теперь из библиотеки ресурсов -->
                             <Grid Grid.Row="1" Margin="5,10,5,10">

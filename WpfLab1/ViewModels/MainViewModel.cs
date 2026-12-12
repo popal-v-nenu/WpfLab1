@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using WpfLab1.Infrastructure;
 using WpfLab1.Models;
 
@@ -70,6 +70,47 @@ namespace WpfLab1.ViewModels
             PasteCommand = new RelayCommand(
                 _ => { if (_clipboardEntry != null) Table2.Add(_clipboardEntry.Clone()); },
                 _ => _clipboardEntry != null);
+        }
+
+        // Свойства для персонализации
+        private string _selectedTheme = "Белая";
+        public string SelectedTheme
+        {
+            get => _selectedTheme;
+            set
+            {
+                if (Set(ref _selectedTheme, value))
+                {
+                    // Здесь можно вызвать метод смены темы (см. ниже)
+                    ChangeTheme(value);
+                }
+            }
+        }
+
+        private string _selectedLanguage = "Русский";
+        public string SelectedLanguage { get => _selectedLanguage; set => Set(ref _selectedLanguage, value); }
+
+        private string _selectedFont = "Segoe UI";
+        public string SelectedFont { get => _selectedFont; set => Set(ref _selectedFont, value); }
+
+        private double _fontSize = 14;
+        public double FontSize { get => _fontSize; set => Set(ref _fontSize, value); }
+
+        // Пример простой логики смены темы (можно усложнить подгрузкой разных ResourceDictionary)
+        private void ChangeTheme(string theme)
+        {
+            if (theme == "Чёрная")
+            {
+                // Пример: меняем цвета на темные (или подгружаем DarkTheme.xaml)
+                Application.Current.Resources["PrimaryBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF"));
+                // ... и так далее для остальных кистей
+            }
+            else
+            {
+                // Возврат к светлой теме
+                Application.Current.Resources["PrimaryBrush"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0078D4"));
+                // ...
+            }
         }
     }
 }
