@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="AppResources/AppResources.csproj" Id="db0a9312-f820-40d2-9da3-79b12f3e6991" />
   <Project Path="WpfLab1/WpfLab1.csproj" />
 </Solution>
